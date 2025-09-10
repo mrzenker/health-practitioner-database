@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Overview
+{% endblock %}
+
+{% block main %}
+
+<div class="container d-flex flex-column justify-content-center" style="min-height: 60vh;">
+    <div class="row justify-content-center custom-header-index">
+        <div class="col text-center">
+            <p>Why this register?</p>
+        </div>
+    </div>
+    <div class="row justify-content-center custom-text-index">
+        <div class="col text-center">
+            <p>Dr Jeff Lan is a Master of various martial arts and is practising the ancient art of classical acupuncture.
+                After almost two decades of suffering from so called Chronic Fatigue Syndrome and seeing countless doctors,
+                including TCM Doctors, who were not able to help, Dr Lan has been treating me with acupuncture and is teaching me the art of Qi-Gong.
+                The result is nothing short of amazing - he's given me my life back and guided me to abundant energy and balance. He is a master healer with literal super powers!
+                Not all treatments are equal!
+                In the spirit of helping others suffering debilitating conditions, I have started this register - firstly of course if you are in Cape Town, click below link to find Dr Lan himself.
+                If you are elsewhere in the world please check this register - only with Acupuncture practitioners endorsed by Dr Lan himself or by one of his patients or students. Quality guaranteed!</p>
+            <p class="custom-signature">Marius Zenker, May 2025</p>
+        </div>
+    </div>
+    <div class="row justify-content-center align-items-center">
+        <div class="col-8">
+            <form class="d-flex flex-column flex-lg-row justify-content-center gap-2" method="GET">
+                <button type="search" class="btn custom-btn text-nowrap" formaction="/profile/1">Dr Jeff Lan</button>
+                <button type="search" class="btn custom-btn text-nowrap" formaction="/search">Search practitioner</button>
+                <button type="submit" class="btn custom-btn text-nowrap" formaction="/all">Show all practitioners</button>
+                <button type="submit" class="btn custom-btn text-nowrap" formaction="/submit">Submit practitioner</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

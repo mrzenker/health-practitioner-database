@@ -1,0 +1,34 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Login
+{% endblock %}
+
+{% block main %}
+
+    <main class="container">
+        <div class="row justify-content-center align-items-center">
+            <div class="col-md-12 text-center mb-3">
+                <h5>Admin Login</h5>
+            </div>
+        </div>
+        <div class="row justify-content-center align-items-center">
+            <div class="col-8 col-lg-4">
+                <div class="custom-box text-white p-1 rounded">
+                    <form class="d-flex flex-column" method="POST" action="/login">
+                        <input type="text" autocomplete="off" class="form-control mb-3" name="username" placeholder="Username*" required>
+                        <input type="password" autocomplete="off" class="form-control mb-3" name="password" placeholder="Password*" required>
+                        <button type="submit" class="btn custom-btn">Log In</button>
+                    </form>
+                </div>
+
+                <!-- Error message placeholder -->
+                <div>
+                {% if error %}
+                <p class="error">{{ error }}</p>
+                {% endif %}
+                </div>
+            </div>
+    </main>
+
+{% endblock %}

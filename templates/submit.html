@@ -1,0 +1,46 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Submit
+{% endblock %}
+
+{% block main %}
+
+    <main class="container">
+        <div class="row justify-content-center align-items-center" style="min-height: 60vh;">
+            <div class="col-md-12 text-center mb-3">
+                <h5>Register an Acupuncture practitioner</h5>
+            </div>
+            <div class="col-8 col-lg-4">
+                <div class="custom-box text-white p-1 rounded">
+                    <form class="d-flex flex-column" method="POST" action="/submit">
+                        <input type="text" class="form-control mb-3" autocomplete="off" name="name" placeholder="Name*" required>
+                        <input type="text" class="form-control mb-3" autocomplete="off" name="address" placeholder="Address*" required>
+                        <input type="text" class="form-control mb-3" autocomplete="off" name="city" placeholder="City*" required>
+                        <input type="text" class="form-control mb-3" autocomplete="off" name="country" placeholder="Country*" required>
+                        <input type="text" class="form-control mb-3" autocomplete="off" name="postal_code" placeholder="Postal Code" maxlength="10">
+                        <input type="tel" class="form-control mb-3" autocomplete="off" name="phone" placeholder="Phone Number*" required>
+                        <input type="email" class="form-control mb-3" autocomplete="off" name="email" placeholder="Email Address">
+                        <input type="website" class="form-control mb-3" autocomplete="off" name="website" placeholder="Website">
+                        <input type="text" class="form-control mb-3" autocomplete="off" name="qualifications" placeholder="Qualifications">
+                        <input type="text" class="form-control mb-3" autocomplete="off" name="area_of_expertise" placeholder="Area of Expertise">
+                        <input type="email" class="form-control mb-3" autocomplete="off" name="submitted_by" placeholder="Email (person submitting)*" required>
+                        <button type="submit" class="btn custom-btn">Submit</button>
+                    </form>
+                </div>
+
+                <!-- Error message placeholder -->
+                {% if error %}
+                <p class="error">{{ error }}</p>
+                {% endif %}
+
+                <!-- Display success message -->
+                {% if success %}
+                <p style="color: green;">{{ success }}</p>
+                {% endif %}
+
+                </div>
+            </div>
+    </main>
+
+{% endblock %}

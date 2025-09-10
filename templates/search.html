@@ -1,0 +1,74 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Search
+{% endblock %}
+
+{% block main %}
+
+    <div class="container-fuid d-flex flex-column justify-content-center" style="min-height: 60vh;">
+        <div class="row justify-content-center align-items-center">
+            <div class="col-md-8 text-center mb-3">
+                <h5> Search the database for endorsed TCM practitioners</h5>
+            </div>
+        </div>
+        <div class="row justify-content-center align-items-center">
+            <div class="col-md-12">
+                <div class="custom-box text-white p-1 rounded">
+                    <form class="d-flex flex-column flex-lg-row justify-content-between gap-2" method="GET" action="/search">
+                        <input type="text" class="form-control me-3" autocomplete="off" name="name" placeholder="Name" value="{{ name }}">
+                        <input type="text" class="form-control me-3" autocomplete="off" name="city" placeholder="City" value="{{ city }}">
+                        <input type="text" class="form-control me-3" autocomplete="off" name="country" placeholder="Country" value="{{ country }}">
+                        <button type="submit" class="btn custom-btn">Search</button>
+                    </form>
+                </div>
+                <!-- Error message placeholder -->
+                {% if error %}
+                    <div class="alert alert-danger">{{ error }}</div>
+                {% endif %}
+
+                {% if practitioners %}
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h6 class="mb-0 search_count">{{ practitioners|length }} practitoners found</h6>
+                    </div>
+                    {% for practitioner in practitioners %}
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <div class="container">
+                                <div class="row">
+                                    <!-- Left Column -->
+                                    <div class="col-md-8">
+                                        <h5 class="card-title">{{ practitioner.name }}</h5>
+                                        <h6 class="card-subtitle mb-2 text-muted">Acupuncture Practitioner</h6>
+                                        <p class="card-text">
+                                            <i class="fa-solid fa-phone phone-icon"></i>{{ practitioner.phone }}</p>
+                                        <p>
+                                            <a href="mailto:{{ practitioner.email }}" class="card-link">
+                                                <i class="fas fa-envelope email-icon"></i>{{ practitioner.email }}
+                                            </a>
+                                        </p>
+                                        <p class="card-text">
+                                            <i class="fa-solid fa-location-dot address-icon"></i>{{ practitioner.address }}, {{ practitioner.city }}, {{ practitioner.postal_code }}, {{ practitioner.country }}</p>
+                                        <a href="{{ practitioner.website }}" class="card-link" target="_blank">
+                                            <i class="fa-solid fa-globe www-icon"></i>{{ practitioner.website }}
+                                        </a>
+                                    </div>
+                                    <!-- Right Column -->
+                                    <div class="col-md-4 d-flex flex-column justify-content-end align-items-end">
+                                        <a href="/profile/{{ practitioner.id}}" class="btn custom-btn profile-btn">View Profile & Location</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                <!-- Error message placeholder -->
+                    {% if error %}
+                    <p class="error">{{ error }}</p>
+                    {% endif %}
+            {% endif %}
+            </div>
+        </div>
+    </div>
+
+{% endblock %}

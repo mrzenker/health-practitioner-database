@@ -1,0 +1,89 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Admin Dashboard
+{% endblock %}
+
+{% block main %}
+    <div class="container-fuid d-flex flex-column justify-content-center" style="min-height: 60vh;">
+        <div class="row justify-content-center align-items-center">
+            <div class="col-md-8 text-center mb-3">
+                <h5> Admin Dashboard</h5>
+            </div>
+        </div>
+        <div class="row justify-content-center align-items-center">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="mb-0 search_count">{{ submissions|length }} submission/s pending</h6>
+            </div>
+        </div>
+
+        <div class="row justify-content-center align-items-center">
+            <div class="col-md-8 text-center mb-3"></div>
+
+                {% if submissions %}
+                    {% for submission in submissions %}
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h5 class="card-title">{{ submission.name }}</h5>
+                                        <h6 class="card-subtitle mb-2 text-muted">Acupuncture Practitioner</h6>
+                                        <p class="card-text">
+                                            <i class="fa-solid fa-phone phone-icon"></i>{{ submission.phone }}</p>
+                                        <p>
+                                            <a href="mailto:{{ submission.email }}" class="card-link">
+                                                <i class="fas fa-envelope email-icon"></i>{{ submission.email }}
+                                            </a>
+                                        </p>
+                                        <p class="card-text">
+                                            <i class="fa-solid fa-location-dot address-icon"></i>{{ submission.address }}, {{ submission.city }}, {{ submission.postal_code }}, {{ submission.country }}
+                                        </p>
+                                        <p>
+                                            <a href="{{ submission.website }}" class="card-link" target="_blank">
+                                                <i class="fa-solid fa-globe www-icon"></i>{{ submission.website }}
+                                            </a>
+                                        </p>
+                                        <p class="card-text"> <b>Qualifications:</b> {{ submission.qualifications }} </p>
+                                        <p class="card-text"> <b>Area of Expertise:</b> {{ submission.area_of_expertise }} </p>
+                                        <p>
+                                            <h6 class="card-subtitle mb-2 text-muted">Submitted by</h6>
+                                            <a href="mailto:{{ submission.email }}" class="card-link">
+                                                <i class="fas fa-envelope email-icon"></i>{{ submission.submitted_by }}
+                                            </a>
+                                        </p>
+                                        <h6 class="card-subtitle mb-2 text-muted">Submitted on</h6>
+                                        <p class="card-text">
+                                            <i class="fa-regular fa-calendar calendar-icon"></i>{{ submission.submission_date }}
+                                        </p>
+                                    </div>
+                                    <div class="col-md-6 d-flex flex-column align-items-end gap-3">
+                                        <!-- Used ChatGPT to assist me construct the forms so I have the value I can use in app.py-->
+                                        <form method="POST">
+                                            <input type="hidden" name="submission_id" value="{{ submission.id }}">
+                                            <button type="submit" name="action" value="approve" class="btn custom-btn approve-btn">Approve</button>
+                                        </form>
+                                        <form method="POST">
+                                            <input type="hidden" name="submission_id" value="{{ submission.id }}">
+                                            <button type="submit" name="action" value="reject" class="btn custom-btn reject-btn">Reject</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                <div class="alert alert-info text-center" role="alert">
+                    No submissions pending.
+                </div>
+                {% endif %}
+                <!-- Error message placeholder -->
+                {% if error %}
+                    <p class="error">{{ error }}</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
